@@ -27,9 +27,9 @@ The script inserts a **Lichess Import** button above the Search entry in the Che
 
 The script clicks the Share icon in the sidebar, waits for the Share dialog to open, selects the PGN tab, reads the PGN text, and closes the dialog.
 
-**Scenario 2 — Analyze → More → Share game** (analysis pages without a Share icon)
+**Scenario 2 — Analyze → More → Share game** (Game Review and analysis pages without a Share icon)
 
-The script clicks the Analyze button, then the "..." (more) button that appears, then the "Share game" menu item, and reads the PGN from the resulting dialog.
+The script clicks the Analyze button, then the "..." (more) button in the game controls, then the "Share game" menu item, and reads the PGN from the resulting dialog. It supports the current Game Review controls without `data-cy` attributes as well as the previous layout. The new control lookups skip hidden or disabled buttons.
 
 Both paths save the extracted PGN in userscript storage, open `https://lichess.org/paste`, then submit Lichess's own import form from that Lichess tab. This avoids Chess.com's cross-origin form restrictions. The Lichess API import endpoint is not used because current Lichess API documentation shows it as token-authenticated.
 

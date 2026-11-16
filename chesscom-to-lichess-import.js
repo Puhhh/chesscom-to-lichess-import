@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Chess.com -> Lichess Import
 // @namespace    https://github.com/Puhhh/chesscom-to-lichess-import
-// @version      2.1.2
+// @version      2.1.3
 // @description  Import the current Chess.com game to Lichess via PGN. Handles Share icon and Analyze -> ... -> Share flows.
 // @author       Puhhh
 // @match        https://www.chess.com/*
@@ -233,7 +233,7 @@
     }
 
     async function openShareDialogFromSidebarIcon() {
-        const shareIcon = document.querySelector('button[data-cy="sidebar-share-icon"]');
+        const shareIcon = visibleElement('button[data-cy="sidebar-share-icon"]');
         if (!shareIcon || !isVisible(shareIcon)) return null;
 
         const existingDialog = findShareDialog();
@@ -249,13 +249,15 @@
     }
 
     async function openShareDialogFromAnalysis() {
-        const analyzeBtn = document.querySelector('button[data-cy="sidebar-header-end-button"]');
+        const analyzeBtn = visibleElement('button[data-cy="sidebar-header-end-button"]')
+            || visibleElement('button.cc-sidebar-header-icon-end svg[data-glyph="tool-magnifier-checker-1"]');
         if (analyzeBtn && isVisible(analyzeBtn)) {
             clickElement(analyzeBtn);
         }
 
         const moreBtn = await waitFor(
-            () => visibleElement('button[data-cy="analysis-secondary-controls-more-button"]'),
+            () => visibleElement('button[data-cy="analysis-secondary-controls-more-button"]')
+                || visibleElement('.game-controls-secondary-more > button'),
             analyzeBtn ? 6000 : 1500,
             80
         );
@@ -346,12 +348,19 @@
 
     function findShareMenuItem() {
         // Scope search to open menu container when possible
-        const menu = document.querySelector('[role="menu"]');
+        const menu = Array.from(document.querySelectorAll('.game-controls-more-menu-component')).find(isVisible)
+            || Array.from(document.querySelectorAll('[role="menu"]')).find(isVisible);
         const scope = menu || document;
 
-        // Try data-cy attribute first
-        const byCy = scope.querySelector('[data-cy*="share"]');
-        if (byCy && isVisible(byCy)) return closestClickable(byCy);
+        // Current analysis menu uses buttons with glyphs instead of menuitem/data-cy.
+        if (menu?.matches('.game-controls-more-menu-component')) {
+            const shareButton = visibleElement('button svg[data-glyph="graph-nodes-share"]', menu);
+            if (shareButton) return shareButton;
+        }
+
+        // Keep the previous data-cy and accessible-menu layouts supported.
+        const byCy = visibleElement('[data-cy*="share"]', scope);
+        if (byCy) return byCy;
 
         // Restrict to [role="menuitem"] only — avoids getBoundingClientRect on thousands of divs
         const items = Array.from(scope.querySelectorAll('[role="menuitem"]')).filter(isVisible);
@@ -373,9 +382,10 @@
         return r.width > 0 && r.height > 0;
     }
 
-    function visibleElement(selector) {
-        const el = document.querySelector(selector);
-        return isVisible(el) ? el : null;
+    function visibleElement(selector, scope = document) {
+        return Array.from(scope.querySelectorAll(selector))
+            .map(closestClickable)
+            .find(el => isVisible(el) && !el.disabled && el.getAttribute('aria-disabled') !== 'true') || null;
     }
 
     function looksLikePgn(s) {
