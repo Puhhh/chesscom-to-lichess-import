@@ -14,10 +14,14 @@ Analyzing a Chess.com game on Lichess requires manually downloading a PGN, navig
 ## Installation
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) for your browser.
-2. Open the Tampermonkey dashboard and click **Create a new script**.
-3. Delete the default content, then paste the full contents of [`chesscom-to-lichess-import.js`](chesscom-to-lichess-import.js).
-4. Press **Ctrl+S** (or **Cmd+S**) to save.
-5. Navigate to any Chess.com game or analysis page — the button appears immediately.
+2. Open [Install Chess.com → Lichess Import](https://raw.githubusercontent.com/Puhhh/chesscom-to-lichess-import/main/chesscom-to-lichess-import.user.js) and confirm in Tampermonkey.
+3. Open a Chess.com game or analysis page to use **Lichess Import**.
+
+## Updating in Tampermonkey
+
+If you installed version 2.1.3 or earlier by pasting the script into Tampermonkey, open the installation link above once and confirm the update to your existing script.
+
+To check for a new version, open **Tampermonkey → Dashboard → Installed userscripts** and click **Last updated** in the script's row. Tampermonkey can also check on the schedule configured under **Settings → Userscript Update**.
 
 ## How It Works
 
@@ -72,7 +76,7 @@ Pull requests and issues are welcome. Keep in mind that Chess.com redesigns can 
 To contribute:
 
 1. Fork the repository.
-2. Make your changes in `chesscom-to-lichess-import.js`.
+2. Make your changes in `chesscom-to-lichess-import.user.js`. Increase `@version` when publishing a script update so Tampermonkey can detect it.
 3. Test on both `/game/*` and `/analysis/*` pages, covering both share scenarios.
 4. Open a pull request with a clear description of what changed and why.
 

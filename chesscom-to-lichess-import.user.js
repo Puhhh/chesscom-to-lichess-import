@@ -1,9 +1,11 @@
 // ==UserScript==
 // @name         Chess.com -> Lichess Import
 // @namespace    https://github.com/Puhhh/chesscom-to-lichess-import
-// @version      2.1.3
+// @version      2.1.4
 // @description  Import the current Chess.com game to Lichess via PGN. Handles Share icon and Analyze -> ... -> Share flows.
 // @author       Puhhh
+// @updateURL    https://raw.githubusercontent.com/Puhhh/chesscom-to-lichess-import/main/chesscom-to-lichess-import.user.js
+// @downloadURL  https://raw.githubusercontent.com/Puhhh/chesscom-to-lichess-import/main/chesscom-to-lichess-import.user.js
 // @match        https://www.chess.com/*
 // @match        https://lichess.org/paste*
 // @grant        GM_addStyle
